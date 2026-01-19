@@ -1,0 +1,65 @@
+@startuml
+class Elevator {
+  - int id
+  - int floorNumber
+  - int capacity
+  - ElevatorState elevatorState
+  - DoorState doorState
+  - Set<Integer> requests
+  
+  + void moveUp()
+  + void moveDown()
+  + void addRequest(Integer)
+  + void run()
+  + void setElevatorState(ElevatorState)
+}
+
+class ElevatorSystem {
+- Scheduler scheduler
+- List<Elevators> elevators
+
++ void handleRequest(Request)
+}
+
+class ExternalRequest {
+- int sourceFloor
+- Direction direction
+}
+
+
+class InternalRequest {
+- int destinationFloor
+}
+
+interface ElevatorStrategy {
+int findElevator(List<Elevators> elevators,Request);
+}
+
+class ElevatorSystemDemo {
+ - ElevatorSystem elevatorSystem;
+}
+
+enum DoorState {
+OPEN
+CLOSED
+}
+
+enum Direction {
+UP
+DOWN
+}
+
+enum ElevatorState {
+MOVINGUP
+MOVIGNDOWN
+IDLE
+STOPPED
+}
+
+ElevatorSystemDemo --> ElevatorSystem 
+ElevatorSystem --> ElevatorStrategy
+ElevatorSystem "1" --> "1..*" Elevator
+Elevator --> DoorState
+ExternalRequest --> Direction
+Elevator --> ElevatorState
+@enduml
